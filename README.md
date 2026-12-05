@@ -42,6 +42,10 @@ Platform instruction files point to AGENTS.md; they do not override it.
 - Ten gaps per batch where supported; at least seven primarily non-theoretical and at most three theoretical. Prioritise actionable, realistically achievable studies; classify difficulty and resource requirements. Do not invent gaps or force theoretical suggestions to fill slots.
 - After each batch, ask: **Should I continue searching for the next 10 research gaps?** Wait for the answer and avoid duplicates in later batches.
 
+## Quality assurance
+
+The [QA protocol](qa/README.md) includes an adversarial review procedure, executable structural validator, synthetic regression tests and a limited live literature smoke test. Run `node qa/test.mjs` locally; the GitHub Actions workflow also runs the tests on pushes and pull requests. Passing structural tests is not proof of scientific novelty or complete literature coverage. No model weights are trained by this repository.
+
 ## Non-negotiable evidence rules
 
 - Search all credible scholarly publication types, not just Q1. Q1 is journal-level metadata, not article quality or an eligibility filter.

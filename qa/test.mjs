@@ -1,0 +1,55 @@
+import { validateBatch } from "./validate.mjs";
+// All fixtures are synthetic, not research evidence.
+function runTests(validate) {
+  const q="Should I continue searching for the next 10 research gaps?";
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const mk=(n)=>({id:`fixture-${n}`,number:n,title:`Synthetic research title ${n}`,contribution:`Synthetic distinct contribution ${n}`,gap:"Synthetic limitation",approach:"Synthetic method",resources:"Synthetic data",metric:"Synthetic metric",importance:"Synthetic relevance",noveltyEvidence:"Synthetic prior-art evidence",densityEvidence:"Synthetic matched counts",sensitivityEvidence:"Synthetic search checks",semanticReview:"Synthetic comparison",difficultyReason:"Synthetic modest resources",type:["empirical","computational","methodological","implementation"][n%4],difficulty:"moderate",requiresFoundationalTheory:false,status:"VERIFIED",gates:{A:"PASS",B:"PASS",C:"PASS",D:"PASS"},priorArtEquivalent:false,semanticDuplicate:false,papers:[{title:"Synthetic A",url:"https://example.invalid/a",identityVerified:true,retracted:false,evidenceLocation:"section 2",rank:"Q1",system:"SJR",category:"test",rankingYear:2025,publicationYear:2025,rankingUrl:"https://example.invalid/rank"},{title:"Synthetic B",url:"https://example.invalid/b",identityVerified:true,retracted:false,evidenceLocation:"section 3",rank:"CONFERENCE"}],ratings:{novelty:4,underexploration:4,importance:4,feasibility:4},scientificScore:80,funding:{status:"UNKNOWN",score:null,countries:Object.fromEntries(["Bangladesh","Japan","Australia","Canada","USA","UK"].map(c=>[c,{result:"Unknown",sourceOrLimitation:"Synthetic limitation"}]))}});
+  const base={field:"Synthetic field",continuationQuestion:q,autoContinue:false,gaps:Array.from({length:10},(_,i)=>mk(i+1))};
+  const cases=[];
+  function check(name,mutate,expected,previous=[]){const b=clone(base);mutate(b);const errors=validate(b,previous).map(x=>x.code);cases.push({name,pass:expected?errors.includes(expected):errors.length===0,expected:expected||"PASS",errors});}
+  check("valid balanced batch",()=>{},null);
+  check("three theoretical allowed",b=>{for(let i=0;i<3;i++)b.gaps[i].type="theoretical"},null);
+  check("four theoretical rejected",b=>{for(let i=0;i<4;i++)b.gaps[i].type="theoretical"},"THEORY_MIX");
+  check("short batch with reason",b=>{b.gaps=b.gaps.slice(0,3);b.shortfallReason="Evidence exhausted"},null);
+  check("short batch no reason",b=>b.gaps.pop(),"SHORTFALL_REASON");
+  check("short theory-heavy batch",b=>{b.gaps=b.gaps.slice(0,3);b.gaps[0].type="theoretical";b.shortfallReason="Evidence exhausted"},"THEORY_MIX");
+  check("eleven gaps",b=>b.gaps.push(mk(11)),"BATCH_LIMIT");
+  check("duplicate ID",b=>b.gaps[1].id=b.gaps[0].id,"DUPLICATE");
+  check("duplicate title",b=>b.gaps[1].title=b.gaps[0].title,"DUPLICATE");
+  check("duplicate contribution",b=>b.gaps[1].contribution=b.gaps[0].contribution,"DUPLICATE");
+  check("semantic duplicate",b=>b.gaps[1].semanticDuplicate=true,"SEMANTIC_REVIEW");
+  check("known prior art",b=>b.gaps[0].priorArtEquivalent=true,"NOVELTY_UNRESOLVED");
+  check("unknown scientific gate",b=>b.gaps[0].gates.B="UNKNOWN","SCIENTIFIC_GATE");
+  check("failed feasibility",b=>b.gaps[0].gates.D="FAIL","SCIENTIFIC_GATE");
+  check("disguised foundational theory",b=>b.gaps[0].requiresFoundationalTheory=true,"THEORY_DISGUISE");
+  check("non-Q1 anchor permitted",b=>b.gaps[0].papers[0].rank="NON_Q1",null);
+  check("one paper only",b=>b.gaps[0].papers.pop(),"PAPER_COUNT");
+  check("retracted paper",b=>b.gaps[0].papers[0].retracted=true,"PAPER_EVIDENCE");
+  check("unverified paper identity",b=>b.gaps[0].papers[0].identityVerified=false,"PAPER_EVIDENCE");
+  check("duplicate reference",b=>b.gaps[0].papers[1]=clone(b.gaps[0].papers[0]),"DUPLICATE_PAPER");
+  check("unverified Q1 evidence",b=>delete b.gaps[0].papers[0].rankingUrl,"Q1_EVIDENCE");
+  check("wrong Q1 year",b=>b.gaps[0].papers[0].rankingYear=2024,"Q1_YEAR");
+  check("provisional ranking allowed",b=>{b.gaps[0].papers[0].rank="PROVISIONAL_Q1";b.gaps[0].papers[0].rankingYear=2024},null);
+  check("wrong science score",b=>b.gaps[0].scientificScore=99,"SCIENTIFIC_SCORE");
+  check("incorrect rank order",b=>{b.gaps[1].ratings.novelty=5;b.gaps[1].scientificScore=87},"RANK_ORDER");
+  check("funding unknown not scientific veto",()=>{},null);
+  check("missing Japan funding check",b=>delete b.gaps[0].funding.countries.Japan,"FUNDING_COVERAGE");
+  check("funding unknown fake score",b=>b.gaps[0].funding.score=4,"FUNDING_SCORE");
+  check("closed grant presented as ready",b=>Object.assign(b.gaps[0].funding,{status:"READY",score:5,callStatus:"CLOSED",officialUrl:"https://example.invalid/grant",eligibilityConfirmed:true,checkedDate:"2026-12-05"}),"FUNDING_CALL");
+  check("unconfirmed grant eligibility",b=>Object.assign(b.gaps[0].funding,{status:"READY",score:5,callStatus:"OPEN",officialUrl:"https://example.invalid/grant",eligibilityConfirmed:false,checkedDate:"2026-12-05"}),"FUNDING_ELIGIBILITY");
+  check("conditional grant valid",b=>Object.assign(b.gaps[0].funding,{status:"CONDITIONAL",score:4,callStatus:"OPEN",officialUrl:"https://example.invalid/grant",checkedDate:"2026-12-05"}),null);
+  check("missing field",b=>b.field="","FIELD_REQUIRED");
+  check("missing sensitivity evidence",b=>delete b.gaps[0].sensitivityEvidence,"MISSING_SENSITIVITYEVIDENCE");
+  check("automatic continuation",b=>b.autoContinue=true,"CONTINUATION_PERMISSION");
+  check("missing continuation question",b=>b.continuationQuestion="","CONTINUATION_QUESTION");
+  const prev=clone(base.gaps);
+  check("next batch with permission",b=>{b.userApprovedContinuation=true;b.gaps=Array.from({length:10},(_,i)=>mk(i+11))},null,prev);
+  check("next batch without permission",b=>{b.gaps=Array.from({length:10},(_,i)=>mk(i+11))},"CONTINUATION_PERMISSION",prev);
+  check("repeated previous gap",b=>{b.userApprovedContinuation=true;b.gaps=Array.from({length:10},(_,i)=>mk(i+11));b.gaps[0].contribution=prev[0].contribution},"DUPLICATE",prev);
+  check("reset numbering",b=>{b.userApprovedContinuation=true;b.gaps=Array.from({length:10},(_,i)=>mk(i+11));b.gaps[0].number=1},"NUMBERING",prev);
+  return cases;
+}
+const cases=runTests(validateBatch);
+for(const c of cases) console.log(`${c.pass?"PASS":"FAIL"} ${c.name}`);
+console.log(`${cases.filter(c=>c.pass).length}/${cases.length} passed`);
+if(cases.some(c=>!c.pass)) process.exitCode=1;

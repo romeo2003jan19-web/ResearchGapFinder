@@ -12,7 +12,7 @@ Start directly with "Research gaps — batch [number]" and search-as-of date. Pr
 - **Importance & funding:** One sentence giving engineering value, scientific score /100 and independent funding status/score, with official link to strongest matching route if verified. If none, state status; no implied eligibility.
 - **Papers:** 2–3 closest credible sources, each linked to DOI or publisher and marked Q1 (system/category/year verified), provisional Q1, non-Q1 or conference/other as appropriate.
 
-Keep funding and evidence uncertainties visible. Provide a brief batch-level limitation note only if needed. Include at least seven non-theoretical primary gaps and at most three theoretical gaps when ten qualify; the target is not a reason to invent gaps. Do not include an executive essay, full search logs, generic explanations or redundant conclusion in the default response. End with exactly: **Should I continue searching for the next 10 research gaps?** Then stop. If fewer than ten qualify, state why and ask the same question; if the user accepts, continue numbering and exclude previously presented or equivalent gaps.
+Keep funding and evidence uncertainties visible. Provide a brief batch-level limitation note only if needed. Include at least seven non-theoretical primary gaps and at most three theoretical gaps when ten qualify (shorter batch: floor(0.30 × actual count) theoretical maximum); the target is not a reason to invent gaps. Do not include an executive essay, full search logs, generic explanations or redundant conclusion in the default response. End with exactly: **Should I continue searching for the next 10 research gaps?** Then stop. If fewer than ten qualify, state why and ask the same question; if the user accepts, continue numbering and exclude previously presented or equivalent gaps.
 
 ## Detailed evidence record (on request or separate accessible artifact)
 
@@ -82,6 +82,8 @@ Rank scientific PASS candidates by scientific score only. Show reasons for rejec
 Append source/query ledger, deduplicated paper ledger or machine-readable equivalent, screening criteria, taxonomy assignment rules, source gaps, Q1 verification gaps, inaccessible full texts, search truncation and funding eligibility uncertainties. State what evidence would overturn the conclusion. If no scientific result passes, explicitly report no qualifying gap, closest provisional candidate if useful and exact unresolved gates.
 
 ## Final quality check
+
+Perform the pre-delivery review and structural validation in [qa/README.md](../qa/README.md). Record test execution status and unresolved scientific evidence issues; do not claim a passed structural test proves scientific truth.
 
 - Research area supplied; live search executed; dates and sources traceable.
 - All credible publications screened, deduplicated and counted; Q1 subset reported; field-normalised density and search sensitivity tested across multiple topics/subtopics.

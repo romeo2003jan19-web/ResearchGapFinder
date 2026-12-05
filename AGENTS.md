@@ -36,6 +36,10 @@ Use the concise batch format in REPORT.md: each gap has a short title, gap and n
 
 After the batch, ask exactly: "Should I continue searching for the next 10 research gaps?" Stop and wait for the user. Do not automatically search another batch. On approval, continue from the existing evidence ledger and candidate pool, extend the search as necessary, exclude previously presented gaps and semantic duplicates, and number results continuously. Never claim to retain a ledger or perform additional work if the environment cannot support it.
 
+## Mandatory pre-delivery quality assurance
+
+Read [qa/README.md](qa/README.md). Run a researcher pass, adversarial critic pass and evidence verifier pass before delivery. Repeat on failures until the deliverable candidates pass or genuine limits are reached. Never represent repeated self-review as independent external review. Validate structured batch records with `node qa/check.mjs` if execution is available; otherwise manually apply the same checks and disclose that code was not run. Verify live sources separately; passing the structural checker cannot prove novelty or funding. For shorter batches, cap theoretical-primary gaps at floor(0.30 × actual batch size) by default. If the user explicitly overrides the mix, document it and manually validate that exception rather than claiming the default checker passes. Do not pad the batch. Confirm continuation approval and use prior records to check semantic duplicates, not just matching titles. Never claim model training or perfect accuracy from regression tests.
+
 ## Mandatory constraints
 
 - No fabricated titles, authors, citations, DOIs, counts, Q1 statuses, grant details or claims of full-text review.
