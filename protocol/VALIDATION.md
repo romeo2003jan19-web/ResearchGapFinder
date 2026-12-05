@@ -1,10 +1,10 @@
 # Research-gap validation and funding protocol
 
-Every candidate must pass the following gates; a high score never overrides failure. Use PASS / FAIL / UNKNOWN with evidence and a rationale. UNKNOWN is not PASS.
+Scientific gates A–D determine scientific merit; funding assessment E is independent and cannot override or veto scientific merit. Use PASS / FAIL / UNKNOWN with evidence and rationale. UNKNOWN is not PASS.
 
 ## A. Underexploration and emergence
 
-Confirm comparatively low verified Q1 density with comparable search coverage, plus separate broad-corpus counts. Look for recent first appearances, new enabling technologies, changing requirements or emerging demands. Distinguish an emerging area from a mature but neglected problem; label the latter accurately. Reject artificially niche variants, obsolete problems, unmeasurable problems and low counts caused by poor retrieval. No universal paper-count threshold defines underexploration.
+Confirm comparatively low field-normalised density across all credible scholarly works, with matched denominators and search sensitivity tests in SEARCH.md. Q1 counts are descriptive only. Compare multiple topics/subtopics before ranking; report instability or incomplete coverage. Look for recent first appearances, new enabling technologies, changing requirements or emerging demands. Distinguish an emerging area from a mature but neglected problem; label the latter accurately. Reject artificially niche variants, obsolete problems, unmeasurable problems and low counts caused by poor retrieval. No universal paper-count threshold defines underexploration.
 
 ## B. Novelty challenge (adversarial)
 
@@ -12,7 +12,18 @@ State a candidate in one sentence: existing work solves X under Y; Z remains unr
 
 Search exact and paraphrased claims, synonyms, method/problem combinations, competing approaches, related domains, recent preprints, conference proceedings, patents, theses, implementations, forward/backward citations, and all available publication years. Search specifically for work that would invalidate the claim; do not merely collect supporting work. Check latest online-first publications and publication dates. Read the closest available full texts including methods/results/discussion, supplementary material and relevant tables/figures. Record evidence locations (section/page/table) and distinguish author-stated limitations from analyst inference. Abstract-only claims are provisional.
 
-Construct a nearest-prior-art matrix: paper, task, method, data/system, assumptions, evaluation, achieved result, unresolved limitation, proposed difference, threat to novelty. If equivalent work exists, reject or redefine the contribution and repeat counts/novelty checks for changed scope. A new location, dataset, minor tuning or method combination alone is not substantive novelty unless a meaningful new scientific question and measurable consequence are demonstrated. Never assert "first ever" or "no research exists" without bounded evidence. Require two or three closest verified Q1 anchors for final delivery and list material non-Q1 counterevidence separately.
+Construct a nearest-prior-art matrix: paper, task, method, data/system, assumptions, evaluation, achieved result, unresolved limitation, proposed difference, threat to novelty. If equivalent work exists, reject or redefine the contribution and repeat counts/novelty checks for changed scope. A new location, dataset, minor tuning or method combination alone is not substantive novelty unless a meaningful new scientific question and measurable consequence are demonstrated. Never assert "first ever" or "no research exists" without bounded evidence. Select two or three closest credible anchors; prioritize verified Q1 among equally relevant rigorous papers, but include directly relevant non-Q1/conference evidence where justified. List material counterevidence regardless of venue.
+
+## B.1 Mandatory research-gap classification
+
+Assign one primary class and optional secondary classes; justify each with concrete evidence and specify the corresponding validation method:
+- **Theoretical:** missing explanation, proof, model or governing relationship; validate by derivation, proof, counterexample or model comparison.
+- **Methodological:** inadequate study design, measurement, procedure or evaluation; validate via controlled comparisons, bias/error analysis or robustness tests.
+- **Empirical:** missing, contradictory or insufficient observations under meaningful conditions; validate with representative data, experiments or replication.
+- **Computational:** unresolved algorithmic accuracy, complexity, scalability, numerical reliability or resource constraint; validate with benchmarks, complexity/error analysis and reproducible baselines.
+- **Implementation:** gap between established knowledge and deployment, integration, reliability or practical adoption; validate in realistic operational scenarios against defined requirements.
+
+Overlapping categories are allowed; a missing study, dataset or application alone is not a demonstrated scientific gap. Report the unresolved question, evidence, consequence and falsification criterion.
 
 ## C. Current engineering and research importance
 
@@ -22,22 +33,33 @@ Use current authoritative evidence such as peer-reviewed findings, official stan
 
 State a precise research question, testable hypothesis (or appropriate theoretical objective), independent/dependent variables, datasets or experimental apparatus, access/license status, baselines, evaluation metrics, validation and uncertainty methods. Identify resource requirements, timeline estimate as an assumption, skill/equipment dependencies, ethics/safety and major threats to validity. Provide a small pilot and falsification criterion. If required data/equipment/permissions are not confirmed, mark conditional or UNKNOWN, not guaranteed. Reject when the core experiment is infeasible within known constraints or no meaningful test can be designed.
 
-## E. Funding relevance and eligibility
+## E. Independent international funding assessment
 
-Search live official funder sites, current calls and work programmes, funded-project databases, and relevant national/industry programmes. Starter sources (select by area and jurisdiction):
-- [NSF funding](https://www.nsf.gov/funding), [NSF awards](https://www.nsf.gov/awardsearch/), [Grants.gov](https://www.grants.gov/), [DOE funding](https://www.energy.gov/science/funding-opportunities), [NIH RePORTER](https://reporter.nih.gov/).
-- [EU Funding & Tenders](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home), [CORDIS](https://cordis.europa.eu/), [UKRI opportunities](https://www.ukri.org/opportunity/), [Gateway to Research](https://gtr.ukri.org/).
-- [NSERC](https://www.nserc-crsng.gc.ca/), [ARC](https://www.arc.gov.au/), [JSPS](https://www.jsps.go.jp/english/), and jurisdiction-specific ministries, science councils, universities, industrial R&D and international collaboration programmes.
+For each scientifically promising candidate, explicitly search the following six countries and relevant international schemes. Log search date, official sources, scope and results for each country even if no opportunity is found. These are discovery starting points, not live grant listings:
 
-Discover new domain/geography-specific funders, not just these examples. For each candidate funding route, verify official call title/ID, funder, official URL, open/upcoming/closed status, opening and deadline dates/time zone if stated, scope, eligible geography/institution/applicant type, collaboration rules, funding amount/currency if stated, and explicit thematic alignment with the gap. Record dated evidence of current interest (work programme or relevant awarded projects) separately from actual available calls. Never present closed calls or awarded projects as currently open. If user eligibility is unknown, explicitly condition the pathway on it; do not presume nationality, affiliation or grant eligibility.
+| Country/region | Official starting sources |
+|---|---|
+| Bangladesh | [UGC research projects](https://www.ugc.gov.bd/service-details/research-projects), [Ministry of Science and Technology R&D grants](https://grant.most.gov.bd/en/services/most/grants-application-r-and-d-project), [ICT Division grants](https://ims.ictd.gov.bd/?lang=english) |
+| Japan | [JSPS](https://www.jsps.go.jp/english/), [JST](https://www.jst.go.jp/EN/) |
+| Australia | [ARC](https://www.arc.gov.au/), [GrantConnect](https://www.grants.gov.au/) |
+| Canada | [NSERC](https://www.nserc-crsng.gc.ca/), [CIHR](https://cihr-irsc.gc.ca/e/193.html), [SSHRC](https://www.sshrc-crsh.gc.ca/) |
+| USA | [NSF](https://www.nsf.gov/funding), [NSF awards](https://www.nsf.gov/awardsearch/), [Grants.gov](https://www.grants.gov/), [DOE](https://www.energy.gov/science/funding-opportunities), [NIH RePORTER](https://reporter.nih.gov/) |
+| UK | [UKRI](https://www.ukri.org/opportunity/), [Gateway to Research](https://gtr.ukri.org/) |
+| International and other relevant countries | [EU Funding & Tenders](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home), [CORDIS](https://cordis.europa.eu/), multilateral, university and industry programmes |
 
-Strict PASS: at least one officially verified open or announced upcoming opportunity with substantive scope match and a credible eligibility route compatible with confirmed constraints; no unresolved material eligibility barrier. If eligibility is materially unknown, ask the user when necessary or mark UNKNOWN. Historical awards and policy priorities strengthen the case but cannot alone pass the funding gate. Funding is competitive, so report alignment and conditions, not a numerical probability or guarantee.
+Discover additional official field-specific sources. Distinguish direct applicant, host-university, collaboration/consortium, scholarship/fellowship and relocation routes; never assume foreign applicants qualify. Verify call title/ID, official URL, scope, status, deadline/time zone, amount/currency if published, applicant/institution/geography requirements, partnership conditions and thematic fit. Distinguish current calls from historical awards and roadmaps. Mark eligibility unknown or conditional unless confirmed; do not infer user nationality or affiliations. Check deadlines and links at run time.
 
-## F. Decision and iteration
+Funding status (independent of scientific gates):
+- READY: verified open or officially announced upcoming opportunity with substantive match and confirmed credible eligibility route.
+- CONDITIONAL: plausible verified opportunity, but applicant/host/partner eligibility or another material requirement is unresolved.
+- STRATEGIC ONLY: relevant official priorities or awards, but no verified open/upcoming opportunity.
+- NO MATCH FOUND: documented search found no suitable route.
+- UNKNOWN: coverage or verification insufficient.
 
-Record gate A–E states, evidence, and reason for rejection. Start at the least-researched credible subtopic; on FAIL or unresolved UNKNOWN, try the next subtopic, then next topic. Expand search when uncertainty is remediable. If all candidates fail, return no qualifying gap, with reasons and what additional information could change the decision. Stop on documented exhaustion or actual limitations rather than repeating indefinitely.
+Report opportunity-level status plus country-level summary. Rank funding alignment separately: 0 no documented alignment, 1 weak, 2 limited, 3 credible thematic fit, 4 strong verified call match with conditional eligibility, 5 strong verified call match and confirmed eligibility. Unknown is unscored. This is a rubric, not a funding probability. No funding outcome changes scientific gate status or scientific ranking.
 
-For passing candidates only, rank with this default transparent rubric (0–5 per dimension: 0 absent, 1 weak, 2 limited, 3 adequate, 4 strong, 5 exceptional):
-- Novelty evidence 30%; underexploration/emergence 20%; engineering importance 20%; feasibility 15%; funding alignment 15%.
-- Score out of 100 = sum(weight × rating / 5), with weights expressed as percentage points. Explain each rating and uncertainty. Scores are comparative judgments, not statistical probabilities. Break ties by stronger novelty evidence, then lower verified Q1 density when coverage is comparable.
-- Do not score UNKNOWN as evidence. A failed/unknown gate disqualifies the candidate from the final verified recommendation irrespective of score.
+## F. Scientific ranking and iteration
+
+Compare candidates from multiple topics and subtopics after applying A–D. Record scientific failures and unresolved evidence; investigate alternatives and expand searches when remediable. If no candidate passes A–D, report a provisional/no scientifically qualifying gap. Do not stop the scientific search merely because grants are unavailable. Stop at documented candidate exhaustion or actual limits.
+
+For scientific PASS candidates only, score 0–5 per dimension (0 absent, 1 weak, 2 limited, 3 adequate, 4 strong, 5 exceptional): novelty evidence 35%; underexploration/emergence 25%; engineering importance 25%; feasibility 15%. Scientific score /100 = sum(weight × rating / 5). Justify each rating, disclose uncertainty; unknown scientific gates preclude verified ranking. Break ties by stronger novelty evidence then robust underexploration. Do not mix funding scores into the scientific score. Report separate funding status and funding alignment /5; identify funding-ready alternatives without replacing the highest-science recommendation. Weights are local judgments, not empirical probabilities.

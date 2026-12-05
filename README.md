@@ -25,28 +25,29 @@ After the user answers, proceed with the workflow. Ask for optional constraints 
 
 Platform instruction files point to AGENTS.md; they do not override it.
 
-## Workflow
+## Workflow (V2)
 
-1. Ask the user for the research area.
-2. Discover relevant online literature sources and search systematically.
-3. Verify authentic Q1 journal publications as primary evidence.
-4. Compare deduplicated publication counts across comparable topics.
-5. Investigate low-density, emerging subtopics.
-6. Read the closest papers and identify a specific unresolved research problem.
-7. Challenge novelty and check current engineering relevance, feasibility and real funding opportunities; reject and iterate if a gate fails.
-8. Present the strongest surviving gap and two or three closest verified Q1 papers, with citations, funding evidence and limitations.
+1. Ask for the research area.
+2. Discover and search relevant online scholarly sources.
+3. Screen all credible research, regardless of quartile; separately verify Q1 metadata.
+4. Map and shortlist multiple topics using deduplicated, field-normalised counts and search sensitivity.
+5. Investigate multiple subtopics in comparable rounds before ranking.
+6. Derive evidence-backed gaps and classify them as theoretical, methodological, empirical, computational or implementation.
+7. Validate scientific merit independently of international funding; compare candidates before selecting.
+8. Present the strongest scientific gap, alternatives, two or three closest credible papers (prioritise Q1 where equally relevant), and separate funding evidence.
 
 ## Non-negotiable evidence rules
 
-- Q1 is a journal-level, year- and category-specific ranking, not a certification of an individual article's quality.
-- Primary papers and the main publication-count corpus must satisfy the Q1 verification policy. Other authentic work, including conferences, preprints, patents and non-Q1 papers, must be checked separately for prior art; they cannot be misrepresented as Q1.
-- Low publication count alone does not demonstrate novelty or importance. Count only unique records, compare equivalent scopes and check for indexing bias.
-- Never claim that every publication or website in existence was searched. Record coverage, inaccessible sources and exact queries.
-- Never promise publication, grant funding or absolute global originality. If no candidate passes the gates, return an evidence-based no-result or provisional result.
+- Search all credible scholarly publication types, not just Q1. Q1 is journal-level metadata, not article quality or an eligibility filter.
+- Low counts alone do not establish novelty or importance. Normalise against comparable parent-field output and test search sensitivity; disclose unstable comparisons.
+- Evaluate multiple topics and subtopics; classify gaps and challenge novelty across all prior art.
+- Assess funding independently across Bangladesh, Japan, Australia, Canada, USA, UK and relevant international programmes; verify eligibility and current calls without promising awards.
+- Never claim universal search coverage, absolute originality or guaranteed funding. Return a provisional/no scientific result when evidence is inadequate; do not reject strong science merely for lack of funding.
 
 ## Research method references
 
 - [PRISMA-S: reporting literature searches](https://doi.org/10.1186/s13643-020-01542-z)
+- [PRESS search strategy validation](https://pubmed.ncbi.nlm.nih.gov/27005575/)
 - [SCImago Journal & Country Rank help](https://www.scimagojr.com/help.php)
 
 The protocol adapts transparent search-reporting principles; it is not a claim that every run constitutes a full PRISMA-compliant systematic review.
