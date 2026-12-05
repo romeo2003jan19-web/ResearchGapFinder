@@ -34,7 +34,13 @@ Platform instruction files point to AGENTS.md; they do not override it.
 5. Investigate multiple subtopics in comparable rounds before ranking.
 6. Derive evidence-backed gaps and classify them as theoretical, methodological, empirical, computational or implementation.
 7. Validate scientific merit independently of international funding; compare candidates before selecting.
-8. Present the strongest scientific gap, alternatives, two or three closest credible papers (prioritise Q1 where equally relevant), and separate funding evidence.
+8. Present ten distinct, ranked gaps in a concise batch, with 2–3 closest credible papers per gap (prioritise Q1 where equally relevant) and separate funding evidence. Ask permission before continuing to the next ten.
+
+## Default answer style and practical gap mix
+
+- Direct, concise and precise; no lengthy research report unless requested. Use the batch template in REPORT.md.
+- Ten gaps per batch where supported; at least seven primarily non-theoretical and at most three theoretical. Prioritise actionable, realistically achievable studies; classify difficulty and resource requirements. Do not invent gaps or force theoretical suggestions to fill slots.
+- After each batch, ask: **Should I continue searching for the next 10 research gaps?** Wait for the answer and avoid duplicates in later batches.
 
 ## Non-negotiable evidence rules
 

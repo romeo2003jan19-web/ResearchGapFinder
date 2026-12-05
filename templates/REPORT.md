@@ -1,6 +1,22 @@
 # ResearchGapFinder final report template
 
-Use actual evidence in place of placeholders. Keep main recommendation concise, attach or append audit tables. Never fill an unknown value with a fabricated one.
+Use actual evidence in place of placeholders. Never fill an unknown value with a fabricated one. The default user-facing response is the concise batch below. Sections 1–8 are the detailed verification record, not the default visible answer; provide them separately on request or via an accessible artifact if supported. Do not omit research checks simply to shorten the answer, or claim to have stored an audit that was not actually created.
+
+## Default concise answer — mandatory
+
+Start directly with "Research gaps — batch [number]" and search-as-of date. Provide ten distinct ranked entries (fewer only for documented evidence shortfall). Target roughly 70–110 words per entry excluding reference titles/links; use compact bullets or short paragraphs, not long reports or wide tables. Each entry:
+
+**[Continuous number]. [Specific research title]** — [primary gap class; difficulty: low/moderate/high/frontier; verified against documented search or explicitly provisional if requested]
+- **Gap & novelty:** One or two precise sentences identifying what remains unresolved, how it differs from the closest studies, and a compact count/density indication if verified.
+- **Research approach:** One sentence stating an actionable method, required data/equipment and measurable outcome; label unconfirmed access.
+- **Importance & funding:** One sentence giving engineering value, scientific score /100 and independent funding status/score, with official link to strongest matching route if verified. If none, state status; no implied eligibility.
+- **Papers:** 2–3 closest credible sources, each linked to DOI or publisher and marked Q1 (system/category/year verified), provisional Q1, non-Q1 or conference/other as appropriate.
+
+Keep funding and evidence uncertainties visible. Provide a brief batch-level limitation note only if needed. Include at least seven non-theoretical primary gaps and at most three theoretical gaps when ten qualify; the target is not a reason to invent gaps. Do not include an executive essay, full search logs, generic explanations or redundant conclusion in the default response. End with exactly: **Should I continue searching for the next 10 research gaps?** Then stop. If fewer than ten qualify, state why and ask the same question; if the user accepts, continue numbering and exclude previously presented or equivalent gaps.
+
+## Detailed evidence record (on request or separate accessible artifact)
+
+Complete the following sections for the batch and repeat candidate-specific sections for each gap as needed. Maintain a ledger of gap IDs, titles, primary/secondary classes, contribution statements, novelty checks and batch numbers to prevent duplicates.
 
 ## 1. Executive recommendation
 
@@ -70,7 +86,8 @@ Append source/query ledger, deduplicated paper ledger or machine-readable equiva
 - Research area supplied; live search executed; dates and sources traceable.
 - All credible publications screened, deduplicated and counted; Q1 subset reported; field-normalised density and search sensitivity tested across multiple topics/subtopics.
 - Two or three closest credible anchors with Q1 prioritised where appropriate; shortfalls disclosed.
-- Gap classified with evidence.
+- Gap classified with evidence; difficulty, dependencies and practical scope stated; batch mix checked; ten distinct qualifying gaps or explicit shortfall; no repeats across batches.
 - Novelty challenged across all publication types; relevant full texts inspected.
 - Current engineering demand and feasible test assessed; independent international funding search documented with status/eligibility verified where possible; lack of funding does not invalidate science.
 - All material uncertainty disclosed; no claims of universal originality or guaranteed funding.
+- Default answer concise, references traceable, detailed audits available when supported, and continuation question asked after the batch.
