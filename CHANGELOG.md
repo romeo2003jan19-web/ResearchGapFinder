@@ -1,4 +1,6 @@
 # V3 — 2026-12-06
+- Compact scope interaction: multi-select with inclusive-OR semantics, custom answers in every option group, optional partial responses and plain-text fallback.
+- Mandatory concise default response style, including startup and final reports; scientific evidence requirements unchanged.
 - Problem-first, evidence-of-failure discovery; cheap counter-search before full-text investigation.
 - Capability tiers A/B/C, explicit missing gates and provisional outputs.
 - Ordinal merit/confidence, independent resource fit, counter-search and scooping-risk records.

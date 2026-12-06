@@ -1,7 +1,7 @@
 # Output contract
 
 ## Default concise batch
-Start with field, date, capability tier and one-line material search limitation. Return up to ten distinct candidates, supported first; separate provisional leads explicitly, never label them verified. If none supported say so. Normally 70–110 words per candidate excluding reference links; use shorter answers when user asks. Do not add a long methodology report. For each:
+Keep all user-facing output short, precise and concise by default, following AGENTS.md. Start with field, date, capability tier and one-line material search limitation; omit repetitive summaries, decorative UI and long process recaps. Return up to ten distinct candidates, supported first; separate provisional leads explicitly, never label them verified. If none supported say so. Aim for 50–80 words per candidate excluding reference links when evidence can be conveyed accurately; expand only for essential evidence, uncertainty or an explicit request. Do not add a long methodology report. For each:
 - **[number]. [specific title]** — type, difficulty, SUPPORTED/PROVISIONAL; merit/confidence; resource fit.
 - **Problem & contribution:** one or two sentences: evidence, conditions, proposed difference and importance.
 - **Test:** method, baseline, metric/pilot; verified route or concrete missing prerequisite.

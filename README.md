@@ -6,7 +6,9 @@ A model-independent, problem-first research discovery and validation protocol fo
 
 Connect an AI to this repository and live scholarly search. Prompt:
 
-> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Ask for my field and practical constraints if not already supplied. Follow the evidence gates and return only defensible results; never invent evidence.
+> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep replies short, precise and concise. Collect missing scope using multi-select choices and custom answers as specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
+
+Scope choices are inclusive OR (any selected option or combination is acceptable). Every choice group supports custom answers; only the research field is mandatory. Use checkboxes where supported or accept multiple choices in plain text.
 
 For a continuing session, attach your saved ledger and specify which search to resume. No special platform, paid index or code execution is required for a limited run.
 
