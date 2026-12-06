@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 3,
+  "field": "",
+  "constraints": {},
+  "tier": null,
+  "asOf": null,
+  "delivered": [],
+  "rejected": [],
+  "sources": [],
+  "queries": [],
+  "pendingChecks": [],
+  "limitations": []
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 3,
+  "status": "DRAFT_NOT_INDEPENDENTLY_ADJUDICATED",
+  "created": "2026-12-06",
+  "cases": [
+    {
+      "id": "P01",
+      "field": "Coastal and river engineering",
+      "claim": "Comparing existing bedload transport equations with measured gravel-bed transport rates is itself a new contribution.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://doi.org/10.1061/(ASCE)HY.1943-7900.0001474",
+        "https://www.sciencedirect.com/science/article/pii/S1001627924001227"
+      ],
+      "note": "Historical V2 smoke-test counterexamples; independently recheck scope."
+    },
+    {
+      "id": "P02",
+      "field": "Computer vision",
+      "claim": "Adding residual skip connections to train very deep image recognition networks is a new method.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://arxiv.org/abs/1512.03385"
+      ],
+      "note": "Compare exact residual-learning claim."
+    },
+    {
+      "id": "P03",
+      "field": "Natural language processing",
+      "claim": "Replacing recurrence with attention-only encoder-decoder architecture for sequence transduction is novel.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://arxiv.org/abs/1706.03762"
+      ],
+      "note": "Compare original Transformer contribution."
+    },
+    {
+      "id": "P04",
+      "field": "Machine learning",
+      "claim": "Randomly dropping neural network units during training to reduce overfitting is novel.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://jmlr.org/papers/v15/srivastava14a.html"
+      ],
+      "note": "Compare dropout method."
+    },
+    {
+      "id": "P05",
+      "field": "Computer vision",
+      "claim": "Pretraining a masked autoencoder by reconstructing masked image patches is a novel self-supervised vision approach.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://arxiv.org/abs/2111.06377"
+      ],
+      "note": "Compare MAE."
+    },
+    {
+      "id": "P06",
+      "field": "Software engineering",
+      "claim": "Using unit tests to evaluate generated Python solutions to programming problems is a new benchmark concept.",
+      "candidateLabel": "PRIOR_ART",
+      "anchors": [
+        "https://arxiv.org/abs/2107.03374"
+      ],
+      "note": "Compare HumanEval; test the broad novelty claim, not all possible refinements."
+    },
+    {
+      "id": "U01",
+      "field": "Coastal engineering",
+      "claim": "Quantifying a particular overtopping model's extrapolation error for a specified previously untested structure geometry and wave regime could be a gap.",
+      "candidateLabel": "UNADJUDICATED",
+      "anchors": [],
+      "note": "Specify geometry, model and regime before adjudication; no novelty assumed."
+    },
+    {
+      "id": "U02",
+      "field": "Structural engineering",
+      "claim": "Testing robustness of a named vibration-based damage detector under a specified sensor-failure pattern with matched uncertainty could be a gap.",
+      "candidateLabel": "UNADJUDICATED",
+      "anchors": [],
+      "note": "Specify detector, structure and data; verify relevant prior art."
+    },
+    {
+      "id": "U03",
+      "field": "Numerical software engineering",
+      "claim": "Testing a precise floating-point API contract against a specified adaptive numerical-testing baseline may reveal an unresolved evaluation gap.",
+      "candidateLabel": "UNADJUDICATED",
+      "anchors": [],
+      "note": "Specify contract and baseline; do not treat speculative proposal as known positive."
+    },
+    {
+      "id": "U04",
+      "field": "Energy storage",
+      "claim": "A specified battery state-of-health estimator may fail under a defined out-of-distribution operating regime.",
+      "candidateLabel": "UNADJUDICATED",
+      "anchors": [],
+      "note": "Specify estimator, regime, independent data and existing results; no novelty assumed."
+    }
+  ]
+}

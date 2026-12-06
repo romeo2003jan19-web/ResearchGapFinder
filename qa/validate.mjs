@@ -1,71 +1,86 @@
-// Deterministic structural validation only; not a truth or novelty oracle.
-export function validateBatch(batch, previous=[]) {
-  const issues=[];
-  const classes=["theoretical","methodological","empirical","computational","implementation"];
-  const countries=["Bangladesh","Japan","Australia","Canada","USA","UK"];
-  const statuses=["READY","CONDITIONAL","STRATEGIC ONLY","NO MATCH FOUND","UNKNOWN"];
-  const fail=(code,where)=>issues.push({code,where});
-  const nonempty=x=>typeof x==="string"&&x.trim().length>0;
-  const link=x=>typeof x==="string"&&/^https?:\/\/[^/\s]+(?:\/[^\s]*)?$/.test(x);
-  const norm=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  if(!batch||typeof batch!=="object")return [{code:"INVALID_BATCH",where:"batch"}];
-  if(!nonempty(batch.field))fail("FIELD_REQUIRED","batch");
-  if(batch.continuationQuestion!=="Should I continue searching for the next 10 research gaps?")fail("CONTINUATION_QUESTION","batch");
-  if(batch.autoContinue!==false)fail("CONTINUATION_PERMISSION","batch");
-  if(!Array.isArray(previous))return [...issues,{code:"INVALID_HISTORY",where:"batch"}];
-  if(previous.length&&batch.userApprovedContinuation!==true)fail("CONTINUATION_PERMISSION","batch");
-  if(!Array.isArray(batch.gaps))return [...issues,{code:"INVALID_GAPS",where:"batch"}];
-  const gaps=batch.gaps;
-  if(gaps.length>10)fail("BATCH_LIMIT","batch");
-  if(gaps.length<10&&!nonempty(batch.shortfallReason))fail("SHORTFALL_REASON","batch");
-  const theoretical=gaps.filter(g=>g?.type==="theoretical").length;
-  if(theoretical>Math.floor(gaps.length*0.3))fail("THEORY_MIX","batch");
-  const seenIds=new Set(previous.map(g=>g.id));
-  const seenTitles=new Set(previous.map(g=>norm(g.title)));
-  const seenClaims=new Set(previous.map(g=>norm(g.contribution)));
-  let lastScore=Infinity;
-  gaps.forEach((g,i)=>{
-    const w=`gap ${i+1}`;
-    if(!g||typeof g!=="object"){fail("INVALID_GAP",w);return;}
-    if(g.number!==previous.length+i+1)fail("NUMBERING",w);
-    if(!nonempty(g.id)||seenIds.has(g.id)||seenTitles.has(norm(g.title))||seenClaims.has(norm(g.contribution)))fail("DUPLICATE",w);
-    seenIds.add(g.id);seenTitles.add(norm(g.title));seenClaims.add(norm(g.contribution));
-    for(const k of ["title","contribution","gap","approach","resources","metric","importance","noveltyEvidence","densityEvidence","sensitivityEvidence","semanticReview","difficultyReason"])if(!nonempty(g[k]))fail("MISSING_"+k.toUpperCase(),w);
-    if(!classes.includes(g.type))fail("GAP_TYPE",w);
-    if(!["low","moderate","high","frontier"].includes(g.difficulty))fail("DIFFICULTY",w);
-    if(g.requiresFoundationalTheory===true&&(g.type!=="theoretical"||!["high","frontier"].includes(g.difficulty)))fail("THEORY_DISGUISE",w);
-    if(g.status!=="VERIFIED"||!["A","B","C","D"].every(k=>g.gates?.[k]==="PASS"))fail("SCIENTIFIC_GATE",w);
-    if(g.priorArtEquivalent!==false)fail("NOVELTY_UNRESOLVED",w);
-    if(g.semanticDuplicate!==false)fail("SEMANTIC_REVIEW",w);
-    if(!Array.isArray(g.papers)||g.papers.length<2||g.papers.length>3)fail("PAPER_COUNT",w);
-    else{
-      const refs=new Set();
-      for(const paper of g.papers){
-        if(!paper||!nonempty(paper.title)||!link(paper.url)||paper.identityVerified!==true||paper.retracted!==false||!nonempty(paper.evidenceLocation))fail("PAPER_EVIDENCE",w);
-        if(!paper)continue;
-        const key=norm(paper.doi||paper.url);if(refs.has(key))fail("DUPLICATE_PAPER",w);refs.add(key);
-        if(!["Q1","PROVISIONAL_Q1","NON_Q1","UNKNOWN","CONFERENCE","OTHER"].includes(paper.rank))fail("PAPER_RANK",w);
-        if(["Q1","PROVISIONAL_Q1"].includes(paper.rank)&&(!link(paper.rankingUrl)||!nonempty(paper.system)||!nonempty(paper.category)||!Number.isInteger(paper.rankingYear)||!Number.isInteger(paper.publicationYear)))fail("Q1_EVIDENCE",w);
-        if(paper.rank==="Q1"&&paper.rankingYear!==paper.publicationYear)fail("Q1_YEAR",w);
-      }
-    }
-    const ratings=g.ratings,weights={novelty:35,underexploration:25,importance:25,feasibility:15};
-    if(!ratings||!Object.keys(weights).every(k=>Number.isFinite(ratings[k])&&ratings[k]>=0&&ratings[k]<=5))fail("SCIENTIFIC_RATINGS",w);
-    else {
-      const expected=Object.entries(weights).reduce((sum,[k,v])=>sum+v*ratings[k]/5,0);
-      if(!Number.isFinite(g.scientificScore)||Math.abs(expected-g.scientificScore)>0.051)fail("SCIENTIFIC_SCORE",w);
-    }
-    if(g.scientificScore>lastScore)fail("RANK_ORDER",w);
-    lastScore=g.scientificScore;
-    const funding=g.funding;
-    if(!funding||!statuses.includes(funding.status))fail("FUNDING_STATUS",w);
-    else{
-      if(funding.status==="UNKNOWN"?funding.score!==null:!Number.isFinite(funding.score)||funding.score<0||funding.score>5)fail("FUNDING_SCORE",w);
-      if(!countries.every(c=>nonempty(funding.countries?.[c]?.result)&&nonempty(funding.countries?.[c]?.sourceOrLimitation)))fail("FUNDING_COVERAGE",w);
-      if(["READY","CONDITIONAL"].includes(funding.status)&&(!link(funding.officialUrl)||!["OPEN","UPCOMING"].includes(funding.callStatus)||!nonempty(funding.checkedDate)))fail("FUNDING_CALL",w);
-      if(funding.status==="READY"&&(funding.eligibilityConfirmed!==true||funding.score!==5))fail("FUNDING_ELIGIBILITY",w);
-      if(funding.status==="CONDITIONAL"&&funding.score>4)fail("FUNDING_SCORE",w);
-    }
-  });
-  return issues;
+// Structural validation only; never a novelty oracle.
+export function validateBatch(batch,ledger=null){
+ const errors=[], fail=(code,where)=>errors.push({code,where});
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+ const txt=x=>typeof x==="string"&&!!x.trim();
+ const norm=x=>String(x??"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ const url=x=>typeof x==="string"&&/^https?:\/\/[^\s/]+(?:[/?#][^\s]*)?$/i.test(x);
+ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x;
+ const gates=["A","B","C","D"], tiers=["A","B","C"], classes=["theoretical","methodological","empirical","computational","implementation"];
+ const merit=["STRONG","MODERATE","WEAK"], confidence=["HIGH","MODERATE","LOW"], fit=["CONFIRMED","CONDITIONAL","UNCONFIRMED","INFEASIBLE"];
+ if(!obj(batch))return [{code:"INVALID_BATCH",where:"batch"}];
+ if(batch.schemaVersion!==3)fail("SCHEMA_VERSION","batch");
+ if(!txt(batch.field)||!tiers.includes(batch.tier)||!date(batch.asOf)||!Array.isArray(batch.limitations)||!batch.limitations.every(txt))fail("BATCH_METADATA","batch");
+ if(batch.tier==="C"&&!batch.limitations?.length)fail("TIER_LIMITS","batch");
+ if(!Array.isArray(batch.gaps))return [...errors,{code:"INVALID_GAPS",where:"batch"}];
+ const gs=batch.gaps;
+ if(gs.length>10)fail("BATCH_LIMIT","batch");
+ if(gs.length<10&&!txt(batch.shortfallReason))fail("SHORTFALL_REASON","batch");
+ if(batch.theoryOverride===true&&!txt(batch.theoryOverrideReason))fail("THEORY_OVERRIDE","batch");
+ if(batch.theoryOverride!==true&&gs.filter(g=>g?.type==="theoretical").length>Math.floor(gs.length*.3))fail("THEORY_MIX","batch");
+ let prev=[], rejected=[];
+ if(ledger!==null){
+  if(!obj(ledger)||ledger.schemaVersion!==3||norm(ledger.field)!==norm(batch.field)||!Array.isArray(ledger.delivered)||!Array.isArray(ledger.rejected)||!date(ledger.asOf)||ledger.asOf>batch.asOf){fail("INVALID_LEDGER","batch");}
+  else {
+   prev=ledger.delivered; rejected=ledger.rejected;
+   if(batch.continuationApproved!==true&&prev.length)fail("CONTINUATION_PERMISSION","batch");
+   if(prev.some((g,i)=>!obj(g)||g.number!==i+1||!txt(g.id)||!txt(g.title)||!txt(g.contribution))||rejected.some(g=>!obj(g)||!txt(g.contribution)||!txt(g.reason)))fail("LEDGER_RECORD","batch");
+  }
+ }
+ const ids=new Set(),titles=new Set(),claims=new Set();
+ for(const g of prev){if(!obj(g))continue; if(ids.has(g.id)||titles.has(norm(g.title))||claims.has(norm(g.contribution)))fail("LEDGER_DUPLICATE","batch");ids.add(g.id);titles.add(norm(g.title));claims.add(norm(g.contribution));}
+ const rejectedClaims=new Set(rejected.map(g=>norm(g?.contribution)));
+ let last=null;
+ for(let i=0;i<gs.length;i++){
+  const g=gs[i],w=`gap ${i+1}`;
+  if(!obj(g)){fail("INVALID_GAP",w);continue;}
+  if(g.number!==prev.length+i+1)fail("NUMBERING",w);
+  if(!txt(g.id)||ids.has(g.id)||titles.has(norm(g.title))||claims.has(norm(g.contribution)))fail("DUPLICATE",w);
+  if(rejectedClaims.has(norm(g.contribution))&&!txt(g.reopenedReason))fail("REJECTED_REPEAT",w);
+  ids.add(g.id);titles.add(norm(g.title));claims.add(norm(g.contribution));
+  for(const k of ["title","contribution","problem","approach","baseline","metric","pilot","falsification","importance","threat","semanticReview"])if(!txt(g[k]))fail("MISSING_"+k.toUpperCase(),w);
+  if(!classes.includes(g.type)||!["LOW","MODERATE","HIGH","FRONTIER"].includes(g.difficulty))fail("CLASSIFICATION",w);
+  if(g.requiresFoundationalTheory===true&&(g.type!=="theoretical"||!["HIGH","FRONTIER"].includes(g.difficulty)))fail("THEORY_DISGUISE",w);
+  if(!merit.includes(g.merit)||!confidence.includes(g.confidence))fail("RANK_LABEL",w);
+  if(!obj(g.gates)||!gates.every(k=>["PASS","UNKNOWN","FAIL"].includes(g.gates[k])&&txt(g.gateEvidence?.[k])))fail("GATE_EVIDENCE",w);
+  if(gates.some(k=>g.gates?.[k]==="FAIL"))fail("FAILED_GATE",w);
+  const unknown=gates.filter(k=>g.gates?.[k]==="UNKNOWN");
+  if(!Array.isArray(g.unverifiedGates)||g.unverifiedGates.length!==unknown.length||!unknown.every(k=>g.unverifiedGates.includes(k)))fail("UNKNOWN_GATES",w);
+  if(g.priorArtEquivalent===true||![false,null].includes(g.priorArtEquivalent))fail("NOVELTY_EQUIVALENT",w);
+  if(g.semanticDuplicate===true)fail("SEMANTIC_DUPLICATE",w);
+  const supported=g.status==="SUPPORTED";
+  if(!supported&&g.status!=="PROVISIONAL")fail("STATUS",w);
+  if(supported&&(batch.tier==="C"||!gates.every(k=>g.gates?.[k]==="PASS")||g.priorArtEquivalent!==false))fail("SUPPORTED_GATE",w);
+  if(!supported&&(!unknown.length||g.confidence==="HIGH"||!txt(g.nextCheck)))fail("PROVISIONAL_GATE",w);
+  if(batch.tier==="C"&&g.gates?.B==="PASS")fail("TIER_NOVELTY",w);
+  if(!obj(g.scooping)||!["LOW","MEDIUM","HIGH","UNKNOWN"].includes(g.scooping.level)||!txt(g.scooping.reason))fail("SCOOPING",w);
+  if(!obj(g.fit)||!fit.includes(g.fit.status)||!txt(g.fit.reason)||!Array.isArray(g.fit.access))fail("RESOURCE_FIT",w);
+  else {
+   const records=g.fit.access;
+   if(records.some(x=>!obj(x)||(!url(x.url)&&!txt(x.userConfirmation))||!date(x.checkedDate)||x.checkedDate>batch.asOf||!txt(x.detail)))fail("ACCESS_EVIDENCE",w);
+   if(g.fit.status==="CONFIRMED"&&!records.length)fail("CONFIRMED_ACCESS",w);
+  }
+  if(!Array.isArray(g.papers)||g.papers.length<1||g.papers.length>3)fail("PAPER_COUNT",w);
+  let full=0, credible=0;
+  const refs=new Set();
+  for(const p of Array.isArray(g.papers)?g.papers:[]){
+   if(!obj(p)||!txt(p.title)||!url(p.url)||!["FULL_TEXT","ABSTRACT","SNIPPET","METADATA"].includes(p.access)||typeof p.identityVerified!=="boolean"||!["CLEAR","UNKNOWN","RETRACTED"].includes(p.retractionStatus)||!txt(p.evidenceLocation)){fail("PAPER_EVIDENCE",w);continue;}
+   if(p.retractionStatus==="RETRACTED")fail("RETRACTED",w);
+   const key=norm(p.doi||p.url);if(refs.has(key))fail("DUPLICATE_PAPER",w);refs.add(key);
+   if(p.identityVerified&&p.retractionStatus!=="RETRACTED"){credible++;if(p.access==="FULL_TEXT"&&p.retractionStatus==="CLEAR")full++;}
+  }
+  if(!credible)fail("NO_TRACEABLE_ANCHOR",w);
+  if(supported&&full<2)fail("FULL_TEXT_MINIMUM",w);
+  if(g.gates?.A==="PASS"&&full<1)fail("PROBLEM_FULL_TEXT",w);
+  const qs=Array.isArray(g.counterSearch)?g.counterSearch:[];const queries=new Set(),sources=new Set();
+  if(!Array.isArray(g.counterSearch))fail("COUNTER_LOG",w);
+  for(const q of qs){if(!obj(q)||!txt(q.source)||!txt(q.query)||!date(q.date)||q.date>batch.asOf||!txt(q.result)){fail("COUNTER_LOG",w);continue;}queries.add(norm(q.query));sources.add(norm(q.source));}
+  const coverageKeys=["allYears","recent","theses","proceedings","preprints","other"];
+  if(!obj(g.coverage)||!txt(g.coverageNotes)||!coverageKeys.every(k=>["CHECKED","UNAVAILABLE","NOT_APPLICABLE"].includes(g.coverage[k])))fail("COVERAGE",w);
+  if(g.gates?.B==="PASS"&&(queries.size<4||sources.size<2||g.coverage?.allYears!=="CHECKED"||g.coverage?.recent!=="CHECKED"||coverageKeys.some(k=>g.coverage?.[k]==="UNAVAILABLE")||full<2||g.priorArtEquivalent!==false))fail("COUNTER_SEARCH_MINIMUM",w);
+  const rank=[supported?0:1,merit.indexOf(g.merit),confidence.indexOf(g.confidence),fit.indexOf(g.fit?.status)];
+  if(last){const first=rank.findIndex((v,j)=>v!==last[j]);if(first>=0&&rank[first]<last[first])fail("RANK_ORDER",w);}
+  last=rank;
+ }
+ return errors;
 }

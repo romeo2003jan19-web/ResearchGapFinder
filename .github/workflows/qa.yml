@@ -1,5 +1,7 @@
 name: ResearchGapFinder QA
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   regression:
     runs-on: ubuntu-latest
@@ -9,3 +11,5 @@ jobs:
         with:
           node-version: '22'
       - run: node qa/test.mjs
+      - run: node qa/check.mjs templates/batch.example.json
+      - run: node tools/test.mjs
