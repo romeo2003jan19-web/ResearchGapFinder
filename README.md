@@ -6,9 +6,9 @@ A model-independent, problem-first research discovery and validation protocol fo
 
 Connect an AI to this repository and live scholarly search. Prompt:
 
-> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep every reply short, precise and to the point; follow the practical-first ten-gap completion rule. Collect missing scope using multi-select choices and custom answers as specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
+> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep every reply short, precise and to the point; follow the practical-first ten-gap completion rule. Collect missing scope using the mandatory interactive circular multi-select form and custom answers specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
 
-Scope choices are inclusive OR (any selected option or combination is acceptable). Every choice group supports custom answers; only the research field is mandatory. Use checkboxes where supported or accept multiple choices in plain text.
+On interactive hosts, Phase 1 must be a single working scope form with circular multi-select checkboxes (○ unselected, ● or a checked circle selected), editable custom-answer fields and a **Start research** submission button. Use native multi-select checkboxes if circular styling is unavailable. Do not present a Markdown table instead of a supported interactive form. Scope choices are inclusive OR (any selected option or combination is acceptable); only the research field is mandatory. On text-only hosts, explicitly provide a non-interactive numbered fallback and accept multiple choices in plain text.
 
 For a continuing session, attach your saved ledger and specify which search to resume. No special platform, paid index or code execution is required for a limited run.
 
