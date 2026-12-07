@@ -73,14 +73,22 @@ export function validateBatch(batch,ledger=null){
    if(p.identityVerified&&p.retractionStatus!=="RETRACTED"){credible++;if(p.access==="FULL_TEXT"&&p.retractionStatus==="CLEAR")full++;}
   }
   if(!credible)fail("NO_TRACEABLE_ANCHOR",w);
-  if(supported&&full<2)fail("FULL_TEXT_MINIMUM",w);
+  const na=g.noveltyAssessment, focused=na?.route==="FOCUSED";
+  const nonMaterial=Array.isArray(na?.nonMaterialUnavailable)?na.nonMaterialUnavailable:[];
+  if(na!==undefined){
+   if(!obj(na)||!["STANDARD","FOCUSED"].includes(na.route)||!["unexplored","incremental improvement","validation/replication","transferability","uncertainty/robustness","other"].includes(na.contributionClass)||!["baseline","residualLimitation","desiredLevel","proposedAdvance","rationale"].every(k=>txt(na[k]))||!Array.isArray(na.nonMaterialUnavailable)||new Set(nonMaterial).size!==nonMaterial.length||nonMaterial.some(k=>!["theses","proceedings","preprints","other"].includes(k)||g.coverage?.[k]!=="UNAVAILABLE"))fail("NOVELTY_ASSESSMENT",w);
+   if(g.gates?.B==="PASS"&&na?.materialThreatsResolved!==true)fail("NOVELTY_ASSESSMENT",w);
+   if(focused&&(!obj(na.independentRoute)||!["second scholarly source","citation chasing"].includes(na.independentRoute.kind)||!txt(na.independentRoute.detail)||na.contributionClass==="unexplored"))fail("FOCUSED_ROUTE",w);
+  }
+  if(supported&&full<(focused?1:2))fail("FULL_TEXT_MINIMUM",w);
   if(g.gates?.A==="PASS"&&full<1)fail("PROBLEM_FULL_TEXT",w);
   const qs=Array.isArray(g.counterSearch)?g.counterSearch:[];const queries=new Set(),sources=new Set();
   if(!Array.isArray(g.counterSearch))fail("COUNTER_LOG",w);
   for(const q of qs){if(!obj(q)||!txt(q.source)||!txt(q.query)||!date(q.date)||q.date>batch.asOf||!txt(q.result)){fail("COUNTER_LOG",w);continue;}queries.add(norm(q.query));sources.add(norm(q.source));}
   const coverageKeys=["allYears","recent","theses","proceedings","preprints","other"];
   if(!obj(g.coverage)||!txt(g.coverageNotes)||!coverageKeys.every(k=>["CHECKED","UNAVAILABLE","NOT_APPLICABLE"].includes(g.coverage[k])))fail("COVERAGE",w);
-  if(g.gates?.B==="PASS"&&(queries.size<4||sources.size<2||g.coverage?.allYears!=="CHECKED"||g.coverage?.recent!=="CHECKED"||coverageKeys.some(k=>g.coverage?.[k]==="UNAVAILABLE")||full<2||g.priorArtEquivalent!==false))fail("COUNTER_SEARCH_MINIMUM",w);
+  const diversity=focused?(sources.size>=1&&(sources.size>=2||na?.independentRoute?.kind==="citation chasing")):sources.size>=2;
+  if(g.gates?.B==="PASS"&&(queries.size<(focused?2:4)||!diversity||g.coverage?.allYears!=="CHECKED"||g.coverage?.recent!=="CHECKED"||coverageKeys.some(k=>g.coverage?.[k]==="UNAVAILABLE"&&!nonMaterial.includes(k))||full<(focused?1:2)||g.priorArtEquivalent!==false))fail("COUNTER_SEARCH_MINIMUM",w);
   const rank=[supported?0:1,merit.indexOf(g.merit),confidence.indexOf(g.confidence),fit.indexOf(g.fit?.status)];
   if(last){const first=rank.findIndex((v,j)=>v!==last[j]);if(first>=0&&rank[first]<last[first])fail("RANK_ORDER",w);}
   last=rank;

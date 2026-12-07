@@ -1,3 +1,8 @@
+# V3.7 — 2026-12-07
+- Balance novelty around consequential residual limitations and measurable advances over existing work. Add proportionate STANDARD/FOCUSED evidence routes while retaining scientific gates and rejection of equivalent resolutions.
+- Segment discovery and audit, persist portable checkpoints at each boundary and resume exact unfinished checks; preserve claim revision history. Keep 20/10 targets, scope form, practical mix and schemaVersion 3.
+- Align report, ledger and structural QA; add focused-route regression cases. Structural tests do not establish scientific validity or host persistence.
+
 # V3.6 — 2026-12-07
 - Add a canonical state machine, compact internal planning contract, evidence-first retrieval and explicit continuation checkpoints.
 - Schedule audit work in two passes; share verified evidence and prioritise decision-changing checks without weakening scientific gates.

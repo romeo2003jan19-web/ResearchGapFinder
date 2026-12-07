@@ -35,6 +35,15 @@ function runTests(validateBatch,batch,gap){
  check("duplicate paper",b=>b.gaps[0].papers[1]=b.gaps[0].papers[0],"DUPLICATE_PAPER");
  check("missing counter queries",b=>b.gaps[0].counterSearch.pop(),"COUNTER_SEARCH_MINIMUM");
  check("same source",b=>b.gaps[0].counterSearch.forEach(q=>q.source="Same"),"COUNTER_SEARCH_MINIMUM");
+ const focused=b=>{const g=b.gaps[0];g.noveltyAssessment={route:"FOCUSED",contributionClass:"incremental improvement",baseline:"Existing method",residualLimitation:"Documented error",desiredLevel:"Justified lower error",proposedAdvance:"Testable improvement",rationale:"Bounded case, no other material closest work",independentRoute:{kind:"citation chasing",detail:"Inspected linked primary reference"},materialThreatsResolved:true,nonMaterialUnavailable:["theses"]};g.counterSearch=g.counterSearch.slice(0,2);g.papers=g.papers.slice(0,1);g.coverage.theses="UNAVAILABLE";g.coverageNotes="Theses unavailable; checked citation lineage and no material thesis lead";};
+ check("focused residual improvement",focused);
+ check("focused needs two distinct queries",b=>{focused(b);b.gaps[0].counterSearch.pop()},"COUNTER_SEARCH_MINIMUM");
+ check("focused needs independent route",b=>{focused(b);delete b.gaps[0].noveltyAssessment.independentRoute},"FOCUSED_ROUTE");
+ check("focused cannot claim unexplored",b=>{focused(b);b.gaps[0].noveltyAssessment.contributionClass="unexplored"},"FOCUSED_ROUTE");
+ check("focused unresolved threat",b=>{focused(b);b.gaps[0].noveltyAssessment.materialThreatsResolved=false},"NOVELTY_ASSESSMENT");
+ check("focused cannot waive recent search",b=>{focused(b);b.gaps[0].coverage.recent="UNAVAILABLE";b.gaps[0].noveltyAssessment.nonMaterialUnavailable.push("recent")},"COUNTER_SEARCH_MINIMUM");
+ check("focused decisive full text",b=>{focused(b);b.gaps[0].papers[0].access="ABSTRACT"},"FULL_TEXT_MINIMUM");
+ check("focused equivalent resolution rejected",b=>{focused(b);b.gaps[0].priorArtEquivalent=true},"NOVELTY_EQUIVALENT");
  check("same query repeated",b=>b.gaps[0].counterSearch.forEach(q=>q.query="Same"),"COUNTER_SEARCH_MINIMUM");
  check("missing thesis check",b=>b.gaps[0].coverage.theses="UNAVAILABLE","COUNTER_SEARCH_MINIMUM");
  check("missing scooping",b=>delete b.gaps[0].scooping,"SCOOPING");

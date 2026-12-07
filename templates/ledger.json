@@ -28,6 +28,14 @@
   "checkpoint": {
     "state": "INTAKE",
     "nextActions": [],
-    "blockers": []
-  }
+    "blockers": [],
+    "sequence": 0,
+    "updatedAt": null,
+    "segment": null,
+    "completedChecks": []
+  },
+  "sessionId": null,
+  "protocolRevision": "3.7",
+  "claimRevisions": [],
+  "checks": []
 }
