@@ -1,4 +1,4 @@
-# ResearchGapFinder V3
+# ResearchGapFinder V3.3
 
 A model-independent, problem-first research discovery and validation protocol for engineering and related sciences. It is not a paper database, autonomous service, or guarantee of originality, publication or funding.
 
@@ -6,7 +6,7 @@ A model-independent, problem-first research discovery and validation protocol fo
 
 Connect an AI to this repository and live scholarly search. Prompt:
 
-> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep every reply short, precise and to the point; follow the practical-first ten-gap completion rule. Collect missing scope using the mandatory interactive circular multi-select form and custom answers specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
+> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Return only ten numbered, one-sentence research gaps in simple language (maximum 25 words each); label provisional gaps and explain only when I ask. Follow the practical-first ten-gap completion rule. Collect missing scope using the mandatory interactive circular multi-select form and custom answers specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
 
 On interactive hosts, Phase 1 must be a single working scope form with circular multi-select checkboxes (○ unselected, ● or a checked circle selected), editable custom-answer fields and a **Start research** submission button. Use native multi-select checkboxes if circular styling is unavailable. Do not present a Markdown table instead of a supported interactive form. Scope choices are inclusive OR (any selected option or combination is acceptable); only the research field is mandatory. On text-only hosts, explicitly provide a non-interactive numbered fallback and accept multiple choices in plain text.
 
@@ -24,7 +24,7 @@ Read additional modules only when applicable: [funding](protocol/FUNDING.md), [d
 
 Start from observed failures, conflicting evidence, unvalidated conditions, missing rigorous evaluations or consequential open questions. Formulate a testable contribution and try to invalidate it before investing in deeper review. Scientific merit, evidence confidence and resource fit are separate. Density and Q1 are optional descriptive diagnostics, not eligibility gates. Funding is a separate opt-in assessment.
 
-Return exactly ten distinct candidates in each completed batch: at least eight practical, at most two theory-primary by default. Use established methods for meaningful empirical, computational, implementation or methodological contributions; fundamental invention is not required. Expand discovery and replace rejects until ten supported or evidence-anchored provisional candidates qualify. Separate supported from provisional leads. If a genuine limit prevents ten, explicitly report an incomplete search and the shortfall; never invent evidence. Default output is a compact table or ten short entries, not a long report. Resume from an exportable ledger rather than rerunning identical searches.
+Return exactly ten distinct candidates in each completed batch: at least eight practical, at most two theory-primary by default. Use established methods for meaningful empirical, computational, implementation or methodological contributions; fundamental invention is not required. Expand discovery and replace rejects until ten supported or evidence-anchored provisional candidates qualify. Separate supported from provisional leads. If a genuine limit prevents ten, explicitly report an incomplete search and the shortfall; never invent evidence. Default output is strictly ten numbered, plain-language gap statements (one sentence each, maximum 25 words per gap), with minimal provisional labels and essential limitations or inline citations where needed. No tables, explanations, methodologies, recommendations, follow-up questions or unsolicited files. Detailed evidence stays in the working ledger and is shown or exported only on request. Resume from an exportable ledger rather than rerunning identical searches.
 
 ## Quality assurance
 
