@@ -1,3 +1,8 @@
+# V3.2 — 2026-12-07
+- Mandatory working interactive scope form on capable hosts, with circular multi-select controls where supported, custom inputs and one Start research action.
+- Native multi-select checkbox fallback if circle styling is unavailable; explicitly text-only fallback only when interactive controls are unavailable. No Markdown scope tables on capable hosts.
+- Scientific gates, ranking, practical-first mix and ten-gap batch rules unchanged.
+
 # V3.1 — 2026-12-07
 - Mandatory concise, plain-text default replies; compact ten-entry reports, detailed evidence in the ledger.
 - Practical-first discovery: at least eight practical candidates and at most two theory-primary per complete batch; established methods welcome.
