@@ -1,3 +1,9 @@
+# V3.5 — 2026-12-07
+- Replace two ten-entry discovery batches with a single visible twenty-entry initial batch by default.
+- Immediately run mandatory novelty verification after displaying the initial pool in the same turn where supported; continuation is only a host-limitation fallback, not an approval step.
+- Display the ten strongest supported candidates after auditing all twenty; fewer only if evidence genuinely cannot support ten. Distinguish supported but not shortlisted from rejected.
+- Scientific gates, scope form, practical-first rules, ledger schema and structural validator unchanged.
+
 # V3.4 — 2026-12-07
 - Split preliminary discovery from mandatory full novelty verification: two ten-lead batches by default, then audit all twenty on continuation; explicit pool target override allowed.
 - First listings require traceable evidence and cheap prior-art screens, not full novelty audit; every preliminary lead is provisional.
