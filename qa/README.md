@@ -1,4 +1,6 @@
-# QA V3
+# QA V3.4
+
+Discovery lists are provisional and are not passed to the audited-batch validator. After the pool reaches its target, verify each original ID has an audit outcome, reconcile counts, and require zero unresolved/unattempted for AUDIT COMPLETE. The existing structural validator checks audited batches only; it does not validate the new pool-level audit state or establish novelty. Apply the pool-level reconciliation manually.
 
 Read the scientific checks in VALIDATION; no need to run tools for rejected candidates. Before delivery: researcher prepares evidence, critic targets the strongest novelty threat, verifier checks citations, resource route, gate decisions, semantic duplicates and structured record. Same-model passes are not independent. Fix material failures only; never loop indefinitely.
 

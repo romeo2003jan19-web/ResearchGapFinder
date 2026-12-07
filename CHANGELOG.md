@@ -1,3 +1,9 @@
+# V3.4 — 2026-12-07
+- Split preliminary discovery from mandatory full novelty verification: two ten-lead batches by default, then audit all twenty on continuation; explicit pool target override allowed.
+- First listings require traceable evidence and cheap prior-art screens, not full novelty audit; every preliminary lead is provisional.
+- Full audit requires the existing scientific gates and adversarial search for all surviving leads; log decisive rejects, exact unresolved checks and audit counts. No third discovery batch before the audit.
+- Return up to ten strongest supported candidates; never pad or call an unresolved audit complete. Extended ledger records discovery pool and audit progress; existing audited-batch structural validator unchanged.
+
 # V3.3 — 2026-12-07
 - Expanded the mandatory scope form to seven independent skills/software categories and seven available-resource categories, with editable custom details and field-relevant examples; selections are not proof of access or proficiency.
 - Strict gap-only default: ten numbered plain-language sentences, maximum 25 words per gap; minimal provisional labels and essential limitations/citations only.

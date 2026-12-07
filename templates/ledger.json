@@ -9,5 +9,19 @@
   "sources": [],
   "queries": [],
   "pendingChecks": [],
-  "limitations": []
+  "limitations": [],
+  "phase": "DISCOVERY",
+  "discoveryTarget": 20,
+  "discoveryPool": [],
+  "audit": {
+    "status": "NOT_STARTED",
+    "total": 0,
+    "attempted": 0,
+    "supported": 0,
+    "rejected": 0,
+    "unresolved": 0,
+    "unattempted": 0,
+    "outcomes": [],
+    "blockers": []
+  }
 }
