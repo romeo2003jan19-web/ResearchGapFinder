@@ -1,4 +1,5 @@
 # V3.3 — 2026-12-07
+- Expanded the mandatory scope form to seven independent skills/software categories and seven available-resource categories, with editable custom details and field-relevant examples; selections are not proof of access or proficiency.
 - Strict gap-only default: ten numbered plain-language sentences, maximum 25 words per gap; minimal provisional labels and essential limitations/citations only.
 - No tables, summaries, methodologies, recommendations, follow-up questions or unsolicited ledger exports. Explain selected gaps only on explicit request.
 - Align canonical instructions, report template and README; retain all scientific gates, evidence records and practical-first rules.
