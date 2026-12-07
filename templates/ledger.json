@@ -10,7 +10,7 @@
   "queries": [],
   "pendingChecks": [],
   "limitations": [],
-  "phase": "DISCOVERY",
+  "phase": "INTAKE",
   "discoveryTarget": 20,
   "discoveryPool": [],
   "audit": {
@@ -22,6 +22,12 @@
     "unresolved": 0,
     "unattempted": 0,
     "outcomes": [],
+    "blockers": []
+  },
+  "plan": null,
+  "checkpoint": {
+    "state": "INTAKE",
+    "nextActions": [],
     "blockers": []
   }
 }

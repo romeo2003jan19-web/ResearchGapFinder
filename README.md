@@ -1,4 +1,4 @@
-# ResearchGapFinder V3.5
+# ResearchGapFinder V3.6
 
 A model-independent, problem-first research discovery and validation protocol for engineering and related sciences. It is not a paper database, autonomous service, or guarantee of originality, publication or funding.
 
@@ -20,11 +20,15 @@ For a continuing session, attach your saved ledger and specify which search to r
 
 Read additional modules only when applicable: [funding](protocol/FUNDING.md), [data tools](tools/README.md), [QA](qa/README.md), [benchmark](benchmark/README.md). Platform instruction files point here via AGENTS.md.
 
+## Execution at a glance
+
+Follow the AGENTS state machine: INTAKE → PLAN → DISCOVERY → AUDIT → FINALISE. Record a compact internal plan before searching, retrieve evidence before writing leads, freeze the displayed pool, screen all candidates for decisive counterexamples, complete missing checks for survivors and reconcile results. Continuation resumes the exact pending check. Search logs and detailed designs remain internal unless requested. No extra setup, approval, administrative search or experiments are required. Scientific evidence standards are unchanged.
+
 ## Design
 
 Start from observed failures, conflicting evidence, unvalidated conditions, missing rigorous evaluations or consequential open questions. Formulate a testable contribution and try to invalidate it before investing in deeper review. Scientific merit, evidence confidence and resource fit are separate. Density and Q1 are optional descriptive diagnostics, not eligibility gates. Funding is a separate opt-in assessment.
 
-**Staged discovery and verification (V3.5):** deliver all twenty evidence-anchored preliminary leads together in the first batch (explicit user target allowed). Never split the default list into two batches of ten. Initial listings are provisional and use only cheap prior-art screens, not the full audit. Immediately after the pool is displayed, perform mandatory full novelty verification of every candidate in the same turn wherever the host supports it (otherwise on the next continuation), including four distinct counter-search queries across two scholarly sources per surviving candidate, closest primary full texts, scientific gates, practical fit and QA. Decisive rejects are logged immediately. Return exactly the ten strongest SUPPORTED gaps when ten or more qualify; otherwise return fewer with the precise shortfall, audit totals and unresolved blockers. Never label an incomplete audit complete or present provisional leads as verified. Do not require a second discovery batch or separate approval for verification. No asynchronous work.
+**Staged discovery and verification (V3.6):** deliver all twenty evidence-anchored preliminary leads together in the first batch (explicit user target allowed). Never split the default list into two batches of ten. Initial listings are provisional and use only cheap prior-art screens, not the full audit. Immediately after the pool is displayed, perform mandatory full novelty verification of every candidate in the same turn wherever the host supports it (otherwise on the next continuation), including four distinct counter-search queries across two scholarly sources per surviving candidate, closest primary full texts, scientific gates, practical fit and QA. Decisive rejects are logged immediately. Return exactly the ten strongest SUPPORTED gaps when ten or more qualify; otherwise return fewer with the precise shortfall, audit totals and unresolved blockers. Never label an incomplete audit complete or present provisional leads as verified. If none qualify, report none; do not substitute a ranked provisional list. Do not require a second discovery batch or separate approval for verification. No asynchronous work.
 
 Maintain the practical-first mix (at least 80% practical by default), compact one-sentence discovery output, continuous numbering, and a reusable private ledger. Detailed explanations, exports, density, Q1 and funding remain opt-in. A real evidence shortfall is disclosed rather than padded.
 

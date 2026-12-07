@@ -1,3 +1,9 @@
+# V3.6 — 2026-12-07
+- Add a canonical state machine, compact internal planning contract, evidence-first retrieval and explicit continuation checkpoints.
+- Schedule audit work in two passes; share verified evidence and prioritise decision-changing checks without weakening scientific gates.
+- Define attempted/unresolved/unattempted precisely; prohibit invented citations, unsupported rankings, superficial prior-art rejection and premature completion.
+- Align README, search/validation/report rules, additive ledger fields and behavioural acceptance checks; preserve default 20-lead/10-supported workflow and audited-batch schema.
+
 # V3.5 — 2026-12-07
 - Replace two ten-entry discovery batches with a single visible twenty-entry initial batch by default.
 - Immediately run mandatory novelty verification after displaying the initial pool in the same turn where supported; continuation is only a host-limitation fallback, not an approval step.
