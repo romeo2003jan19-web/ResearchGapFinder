@@ -1,3 +1,8 @@
+# V3.3 — 2026-12-07
+- Strict gap-only default: ten numbered plain-language sentences, maximum 25 words per gap; minimal provisional labels and essential limitations/citations only.
+- No tables, summaries, methodologies, recommendations, follow-up questions or unsolicited ledger exports. Explain selected gaps only on explicit request.
+- Align canonical instructions, report template and README; retain all scientific gates, evidence records and practical-first rules.
+
 # V3.2 — 2026-12-07
 - Mandatory working interactive scope form on capable hosts, with circular multi-select controls where supported, custom inputs and one Start research action.
 - Native multi-select checkbox fallback if circle styling is unavailable; explicitly text-only fallback only when interactive controls are unavailable. No Markdown scope tables on capable hosts.
