@@ -6,7 +6,7 @@ A model-independent, problem-first research discovery and validation protocol fo
 
 Connect an AI to this repository and live scholarly search. Prompt:
 
-> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep replies short, precise and concise. Collect missing scope using multi-select choices and custom answers as specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
+> Read AGENTS.md and its three core linked files. Start a new ResearchGapFinder session. Keep every reply short, precise and to the point; follow the practical-first ten-gap completion rule. Collect missing scope using multi-select choices and custom answers as specified in AGENTS.md. Follow the evidence gates and return only defensible results; never invent evidence.
 
 Scope choices are inclusive OR (any selected option or combination is acceptable). Every choice group supports custom answers; only the research field is mandatory. Use checkboxes where supported or accept multiple choices in plain text.
 
@@ -24,7 +24,7 @@ Read additional modules only when applicable: [funding](protocol/FUNDING.md), [d
 
 Start from observed failures, conflicting evidence, unvalidated conditions, missing rigorous evaluations or consequential open questions. Formulate a testable contribution and try to invalidate it before investing in deeper review. Scientific merit, evidence confidence and resource fit are separate. Density and Q1 are optional descriptive diagnostics, not eligibility gates. Funding is a separate opt-in assessment.
 
-Return up to ten distinct gaps (prefer practical, low/moderate effort; normally at most 30% theory-primary). Never pad to a quota. Separate supported gaps from provisional leads and identify the most useful next check. Resume from an exportable ledger rather than rerunning identical searches.
+Return exactly ten distinct candidates in each completed batch: at least eight practical, at most two theory-primary by default. Use established methods for meaningful empirical, computational, implementation or methodological contributions; fundamental invention is not required. Expand discovery and replace rejects until ten supported or evidence-anchored provisional candidates qualify. Separate supported from provisional leads. If a genuine limit prevents ten, explicitly report an incomplete search and the shortfall; never invent evidence. Default output is a compact table or ten short entries, not a long report. Resume from an exportable ledger rather than rerunning identical searches.
 
 ## Quality assurance
 

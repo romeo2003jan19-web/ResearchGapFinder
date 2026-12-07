@@ -112,5 +112,7 @@
       "semanticReview": "fixture"
     }
   ],
-  "shortfallReason": "Synthetic schema illustration only."
+  "shortfallReason": "Synthetic one-entry schema illustration, not a complete research batch.",
+  "batchStatus": "INCOMPLETE",
+  "missingCount": 9
 }

@@ -15,9 +15,12 @@ export function validateBatch(batch,ledger=null){
  if(!Array.isArray(batch.gaps))return [...errors,{code:"INVALID_GAPS",where:"batch"}];
  const gs=batch.gaps;
  if(gs.length>10)fail("BATCH_LIMIT","batch");
- if(gs.length<10&&!txt(batch.shortfallReason))fail("SHORTFALL_REASON","batch");
+ if(!["COMPLETE","INCOMPLETE"].includes(batch.batchStatus))fail("BATCH_STATUS","batch");
+ if(batch.batchStatus==="COMPLETE"&&gs.length!==10)fail("BATCH_COMPLETENESS","batch");
+ if(batch.batchStatus==="INCOMPLETE"&&(gs.length>=10||!txt(batch.shortfallReason)||batch.missingCount!==10-gs.length))fail("SHORTFALL_REASON","batch");
+ if(batch.batchStatus==="COMPLETE"&&(batch.shortfallReason!==undefined||batch.missingCount!==undefined))fail("BATCH_STATUS","batch");
  if(batch.theoryOverride===true&&!txt(batch.theoryOverrideReason))fail("THEORY_OVERRIDE","batch");
- if(batch.theoryOverride!==true&&gs.filter(g=>g?.type==="theoretical").length>Math.floor(gs.length*.3))fail("THEORY_MIX","batch");
+ if(batch.theoryOverride!==true&&gs.filter(g=>g?.type==="theoretical").length>Math.floor(gs.length*.2))fail("THEORY_MIX","batch");
  let prev=[], rejected=[];
  if(ledger!==null){
   if(!obj(ledger)||ledger.schemaVersion!==3||norm(ledger.field)!==norm(batch.field)||!Array.isArray(ledger.delivered)||!Array.isArray(ledger.rejected)||!date(ledger.asOf)||ledger.asOf>batch.asOf){fail("INVALID_LEDGER","batch");}

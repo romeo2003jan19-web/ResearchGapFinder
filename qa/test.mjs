@@ -1,16 +1,21 @@
 import {validateBatch} from './validate.mjs';
 const gap=(n=1)=>({id:"fixture-"+n,number:n,title:"Synthetic title "+n,contribution:"Synthetic contribution "+n,problem:"Fixture problem",approach:"Fixture approach",baseline:"Fixture baseline",metric:"Fixture metric",pilot:"Fixture pilot",falsification:"Fixture falsification",importance:"Fixture relevance",type:"computational",difficulty:"MODERATE",status:"SUPPORTED",gates:{A:"PASS",B:"PASS",C:"PASS",D:"PASS"},unverifiedGates:[],gateEvidence:{A:"fixture",B:"fixture",C:"fixture",D:"fixture"},merit:"STRONG",confidence:"MODERATE",fit:{status:"CONFIRMED",reason:"fixture",access:[{url:"https://example.invalid/data",checkedDate:"2026-12-06",detail:"fixture"}]},papers:["a","b"].map(x=>({title:"Synthetic "+x,url:"https://example.invalid/"+x,access:"FULL_TEXT",identityVerified:true,retractionStatus:"CLEAR",evidenceLocation:"fixture section 2"})),priorArtEquivalent:false,threat:"fixture",scooping:{level:"UNKNOWN",reason:"fixture"},counterSearch:[1,2,3,4].map(x=>({source:x<3?"Index A":"Index B",query:"query "+x,date:"2026-12-06",result:"fixture"})),coverage:{allYears:"CHECKED",recent:"CHECKED",theses:"CHECKED",proceedings:"CHECKED",preprints:"CHECKED",other:"NOT_APPLICABLE"},coverageNotes:"fixture",semanticReview:"fixture"});
-const batch=()=>({schemaVersion:3,field:"Synthetic field",asOf:"2026-12-06",tier:"B",limitations:["Synthetic only"],continuationApproved:false,theoryOverride:false,gaps:Array.from({length:10},(_,i)=>gap(i+1))});
+const batch=()=>({schemaVersion:3,field:"Synthetic field",asOf:"2026-12-06",tier:"B",limitations:["Synthetic only"],continuationApproved:false,theoryOverride:false,batchStatus:"COMPLETE",gaps:Array.from({length:10},(_,i)=>gap(i+1))});
 function runTests(validateBatch,batch,gap){
  const cases=[];function check(name,mutate,expected=null,ledger=null){const b=batch();mutate(b);const codes=validateBatch(b,ledger).map(x=>x.code);cases.push({name,pass:expected?codes.includes(expected):codes.length===0,codes});}
  check("supported balanced",()=>{});
- check("short batch",b=>{b.gaps=b.gaps.slice(0,1);b.shortfallReason="Evidence limit"});
- check("no gaps",b=>{b.gaps=[];b.shortfallReason="No qualifying evidence"});
- check("shortfall required",b=>b.gaps.pop(),"SHORTFALL_REASON");
- check("three theory allowed",b=>b.gaps.slice(0,3).forEach(g=>g.type="theoretical"));
- check("four theory disallowed",b=>b.gaps.slice(0,4).forEach(g=>g.type="theoretical"),"THEORY_MIX");
+ const incomplete=(b,reason)=>{b.batchStatus="INCOMPLETE";b.shortfallReason=reason;b.missingCount=10-b.gaps.length;};
+ check("incomplete search",b=>{b.gaps=b.gaps.slice(0,1);incomplete(b,"Evidence limit")});
+ check("no gaps incomplete",b=>{b.gaps=[];incomplete(b,"No qualifying evidence")});
+ check("short complete batch rejected",b=>b.gaps.pop(),"BATCH_COMPLETENESS");
+ check("missing batch status",b=>delete b.batchStatus,"BATCH_STATUS");
+ check("shortfall required",b=>{b.gaps.pop();b.batchStatus="INCOMPLETE";b.missingCount=1},"SHORTFALL_REASON");
+ check("incorrect missing count",b=>{b.gaps.pop();incomplete(b,"Access limit");b.missingCount=3},"SHORTFALL_REASON");
+ check("ten cannot be incomplete",b=>incomplete(b,"Fixture"),"SHORTFALL_REASON");
+ check("two theory allowed",b=>b.gaps.slice(0,2).forEach(g=>g.type="theoretical"));
+ check("three theory disallowed",b=>b.gaps.slice(0,3).forEach(g=>g.type="theoretical"),"THEORY_MIX");
  check("explicit theory override",b=>{b.theoryOverride=true;b.theoryOverrideReason="User requested theory";b.gaps.forEach(g=>g.type="theoretical")});
- check("short theory cap",b=>{b.gaps=b.gaps.slice(0,3);b.gaps[0].type="theoretical";b.shortfallReason="limit"},"THEORY_MIX");
+ check("short theory cap",b=>{b.gaps=b.gaps.slice(0,3);b.gaps[0].type="theoretical";incomplete(b,"limit")},"THEORY_MIX");
  check("duplicate ID",b=>b.gaps[1].id=b.gaps[0].id,"DUPLICATE");
  check("duplicate title",b=>b.gaps[1].title=b.gaps[0].title,"DUPLICATE");
  check("duplicate contribution",b=>b.gaps[1].contribution=b.gaps[0].contribution,"DUPLICATE");
@@ -24,7 +29,7 @@ function runTests(validateBatch,batch,gap){
  check("provisional high confidence",b=>{provisional(b);b.gaps.at(-1).confidence="HIGH"},"PROVISIONAL_GATE");
  check("provisional next check",b=>{provisional(b);delete b.gaps.at(-1).nextCheck},"PROVISIONAL_GATE");
  check("tier C cannot support",b=>b.tier="C","SUPPORTED_GATE");
- check("tier C abstract lead",b=>{b.tier="C";b.gaps=[b.gaps[0]];b.shortfallReason="restricted";provisional(b);const g=b.gaps[0];g.gates.A="UNKNOWN";g.unverifiedGates=["A","B"];g.papers=g.papers.slice(0,1);g.papers[0].access="ABSTRACT";g.confidence="LOW"});
+ check("tier C abstract lead",b=>{b.tier="C";b.gaps=[b.gaps[0]];incomplete(b,"restricted");provisional(b);const g=b.gaps[0];g.gates.A="UNKNOWN";g.unverifiedGates=["A","B"];g.papers=g.papers.slice(0,1);g.papers[0].access="ABSTRACT";g.confidence="LOW"});
  check("abstract not full text",b=>b.gaps[0].papers[0].access="ABSTRACT","FULL_TEXT_MINIMUM");
  check("retracted paper",b=>b.gaps[0].papers[0].retractionStatus="RETRACTED","RETRACTED");
  check("duplicate paper",b=>b.gaps[0].papers[1]=b.gaps[0].papers[0],"DUPLICATE_PAPER");

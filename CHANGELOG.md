@@ -1,3 +1,9 @@
+# V3.1 — 2026-12-07
+- Mandatory concise, plain-text default replies; compact ten-entry reports, detailed evidence in the ledger.
+- Practical-first discovery: at least eight practical candidates and at most two theory-primary per complete batch; established methods welcome.
+- Exactly ten distinct evidence-anchored candidates per completed batch; expand discovery, replace rejects, and distinguish supported from provisional. Genuine shortfalls are explicitly INCOMPLETE with missing count and reason.
+- Updated validator and regression fixtures for batch completeness and practical mix; scientific evidence requirements unchanged.
+
 # V3 — 2026-12-06
 - Compact scope interaction: multi-select with inclusive-OR semantics, custom answers in every option group, optional partial responses and plain-text fallback.
 - Mandatory concise default response style, including startup and final reports; scientific evidence requirements unchanged.
